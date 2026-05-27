@@ -1,0 +1,270 @@
+{
+  "dataset": "data\\job_salary_prediction_dataset.csv.csv",
+  "rows": 1000,
+  "source_rows": 1000,
+  "columns": 10,
+  "target": "salary",
+  "problem_type": "regression",
+  "best_model": "Ridge Regression",
+  "best_metrics": {
+    "score": 0.9480067601656722,
+    "accuracy_percent": 94.80067601656722,
+    "r2": 0.9480067601656722,
+    "rmse": 7779.739455758339,
+    "mae": 5684.5245059028975
+  },
+  "models": [
+    {
+      "name": "Ridge Regression",
+      "score": 0.9480067601656722,
+      "accuracy_percent": 94.80067601656722,
+      "r2": 0.9480067601656722,
+      "rmse": 7779.739455758339,
+      "mae": 5684.5245059028975
+    },
+    {
+      "name": "Linear Regression",
+      "score": 0.9476629377067518,
+      "accuracy_percent": 94.76629377067518,
+      "r2": 0.9476629377067518,
+      "rmse": 7805.420117689781,
+      "mae": 5677.613636363636
+    },
+    {
+      "name": "Extra Trees",
+      "score": 0.7760529006424598,
+      "accuracy_percent": 77.60529006424598,
+      "r2": 0.7760529006424598,
+      "rmse": 16145.977143711178,
+      "mae": 12744.35602247724
+    },
+    {
+      "name": "Random Forest",
+      "score": 0.7657745741360217,
+      "accuracy_percent": 76.57745741360216,
+      "r2": 0.7657745741360217,
+      "rmse": 16512.340330532883,
+      "mae": 12861.578289175295
+    },
+    {
+      "name": "Decision Tree",
+      "score": 0.6132273212440663,
+      "accuracy_percent": 61.322732124406635,
+      "r2": 0.6132273212440663,
+      "rmse": 21218.735867191226,
+      "mae": 16567.292045636594
+    }
+  ],
+  "features": [
+    "job_title",
+    "experience_years",
+    "education_level",
+    "skills_count",
+    "industry",
+    "company_size",
+    "location",
+    "remote_work",
+    "certifications"
+  ],
+  "numeric_features": [
+    "experience_years",
+    "skills_count",
+    "certifications"
+  ],
+  "categorical_features": [
+    "job_title",
+    "education_level",
+    "industry",
+    "company_size",
+    "location",
+    "remote_work"
+  ],
+  "feature_controls": {
+    "job_title": {
+      "type": "select",
+      "options": [
+        "AI Engineer",
+        "Backend Developer",
+        "Business Analyst",
+        "Cloud Engineer",
+        "Cybersecurity Analyst",
+        "Data Analyst",
+        "Data Scientist",
+        "DevOps Engineer",
+        "Frontend Developer",
+        "Machine Learning Engineer",
+        "Product Manager",
+        "Software Engineer"
+      ]
+    },
+    "education_level": {
+      "type": "select",
+      "options": [
+        "Bachelor",
+        "Diploma",
+        "High School",
+        "Master",
+        "PhD"
+      ]
+    },
+    "industry": {
+      "type": "select",
+      "options": [
+        "Consulting",
+        "Education",
+        "Finance",
+        "Government",
+        "Healthcare",
+        "Manufacturing",
+        "Media",
+        "Retail",
+        "Technology",
+        "Telecom"
+      ]
+    },
+    "company_size": {
+      "type": "select",
+      "options": [
+        "Enterprise",
+        "Large",
+        "Medium",
+        "Small",
+        "Startup"
+      ]
+    },
+    "location": {
+      "type": "select",
+      "options": [
+        "Australia",
+        "Canada",
+        "Germany",
+        "India",
+        "Netherlands",
+        "Remote",
+        "Singapore",
+        "Sweden",
+        "UK",
+        "USA"
+      ]
+    },
+    "remote_work": {
+      "type": "select",
+      "options": [
+        "Hybrid",
+        "No",
+        "Yes"
+      ]
+    },
+    "experience_years": {
+      "type": "select_number",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "skills_count": {
+      "type": "select_number",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "certifications": {
+      "type": "select_number",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "location_India",
+      "importance": 0.10074223640910317
+    },
+    {
+      "feature": "location_USA",
+      "importance": 0.07884935781351089
+    },
+    {
+      "feature": "job_title_AI Engineer",
+      "importance": 0.06123420496614415
+    },
+    {
+      "feature": "job_title_Data Analyst",
+      "importance": 0.05358572466777087
+    },
+    {
+      "feature": "company_size_Enterprise",
+      "importance": 0.051527813761573484
+    },
+    {
+      "feature": "job_title_Business Analyst",
+      "importance": 0.04682623653963263
+    },
+    {
+      "feature": "location_Canada",
+      "importance": 0.046224801361435246
+    },
+    {
+      "feature": "job_title_Machine Learning Engineer",
+      "importance": 0.04049165956791427
+    },
+    {
+      "feature": "company_size_Startup",
+      "importance": 0.04014889781267538
+    },
+    {
+      "feature": "education_level_PhD",
+      "importance": 0.038308927219389104
+    },
+    {
+      "feature": "experience_years",
+      "importance": 0.03539780874833606
+    },
+    {
+      "feature": "job_title_Frontend Developer",
+      "importance": 0.03048239584622577
+    }
+  ]
+}

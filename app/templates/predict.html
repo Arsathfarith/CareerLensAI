@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Prediction Studio</p>
+    <h1>Generate a career insight</h1>
+    <p class="subtle">Submit feature values from the trained dataset schema and review the prediction with explainability details.</p>
+  </div>
+</section>
+
+{% if error %}
+  <section class="panel"><div class="alert">{{ error }}</div></section>
+{% elif metadata.features %}
+  <section class="dashboard-grid">
+    <article class="panel form-panel wide">
+      <form method="post" class="feature-form">
+        {% for feature in metadata.features %}
+          <label>
+            <span>{{ feature }}</span>
+            {% set control = metadata.feature_controls.get(feature, {}) if metadata.feature_controls else {} %}
+            {% if control.type == "select" or control.type == "select_number" %}
+              <select name="{{ feature }}">
+                {% for option in control.options %}
+                  <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input
+                name="{{ feature }}"
+                type="number"
+                min="{{ control.min }}"
+                max="{{ control.max }}"
+                step="{{ control.step|default('any', true) }}"
+                value="{{ control.default|default('', true) }}"
+                placeholder="Enter {{ feature }}"
+              >
+            {% endif %}
+          </label>
+        {% endfor %}
+        <button class="button primary" type="submit">Run Prediction</button>
+      </form>
+    </article>
+
+    <article class="panel">
+      <h2>Result</h2>
+      {% if result %}
+        <div class="result-box">
+          <span>Prediction</span>
+          <strong>{{ result.prediction }}</strong>
+          <small>{{ result.best_model }} - {{ result.problem_type|title }}</small>
+        </div>
+        {% if result.probabilities %}
+          <div class="importance-list">
+            {% for item in result.probabilities %}
+              <div class="importance-row">
+                <span>{{ item.label }}</span>
+                <meter min="0" max="100" value="{{ item.probability }}"></meter>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="empty">Prediction results will appear here.</div>
+      {% endif %}
+    </article>
+  </section>
+
+  {% if result and result.explanations %}
+    <section class="panel">
+      <h2>Why this prediction was generated</h2>
+      <div class="explain-grid">
+        {% for item in result.explanations %}
+          <div class="explain-card">
+            <span>{{ item.feature }}</span>
+            <strong>{{ item.impact }}%</strong>
+            <small>Input: {{ item.value }}</small>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% else %}
+  <section class="panel"><div class="empty">Train a model to create a prediction form.</div></section>
+{% endif %}
+{% endblock %}

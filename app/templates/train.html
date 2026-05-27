@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Training Pipeline</p>
+    <h1>Train and select the best model</h1>
+    <p class="subtle">CareerLens AI will inspect your CSV, choose the target, preprocess features, compare models, and save the winning pickle artifact.</p>
+  </div>
+</section>
+
+<section class="panel form-panel">
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="stack">
+    <label>
+      <span>Upload dataset CSV</span>
+      <input type="file" name="dataset" accept=".csv">
+    </label>
+
+    {% if datasets %}
+      <label>
+        <span>Or use an existing dataset</span>
+        <select name="existing_dataset">
+          <option value="">Choose a CSV</option>
+          {% for dataset in datasets %}
+            <option value="{{ dataset.name }}">{{ dataset.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endif %}
+
+    <button class="button primary" type="submit">Train Models</button>
+  </form>
+</section>
+{% endblock %}
