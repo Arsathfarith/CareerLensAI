@@ -4,4 +4,5 @@ __pycache__/
 .env
 instance/
 models/*.pkl
+!models/best_model.pkl
 logs/*.jsonl

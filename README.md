@@ -72,3 +72,15 @@ Content-Type: application/json
 ```
 
 Send JSON keys that match the feature names from the trained dataset.
+
+## Vercel Deployment
+
+This project includes `vercel.json` and `api/index.py` for Vercel Serverless Functions. The trained model file `models/best_model.pkl` must be committed and deployed with the app.
+
+On Vercel, training uploads are disabled because serverless filesystems are read-only after deployment. Train locally with:
+
+```powershell
+.\venv\Scripts\python.exe scripts\train_model.py data\job_salary_prediction_dataset.csv.csv
+```
+
+Then commit and redeploy the updated `models/best_model.pkl` and `models/model_metadata.json`.

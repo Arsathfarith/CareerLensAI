@@ -35,6 +35,13 @@ def dashboard():
 def train():
     p = paths()
     if request.method == "POST":
+        if current_app.config.get("IS_SERVERLESS"):
+            return render_template(
+                "train.html",
+                error="Training is disabled on Vercel because serverless storage is read-only. Train locally, then redeploy the saved model.",
+                datasets=list(p["data"].glob("*.csv")),
+            )
+
         p["data"].mkdir(parents=True, exist_ok=True)
         uploaded = request.files.get("dataset")
         existing = request.form.get("existing_dataset")
